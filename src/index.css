@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0B0A;
+  --color-forest: #1B4332;
+  --color-forest-light: #2D6A4F;
+  --color-offwhite: #F7F5EF;
+  --color-muted: #71717A;
+
+  --font-sans: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+:root {
+  --obsidian: #0B0B0A;
+  --forest: #1B4332;
+  --forest-light: #2D6A4F;
+  --offwhite: #F7F5EF;
+  --muted: #71717A;
+
+  --ui-gutter-y: clamp(24px, 4vh, 48px);
+  --ui-edge-x: clamp(24px, 4vw, 56px);
+}
+
+html, body {
+  background-color: #F7F5EF;
+  color: #0B0B0A;
+  font-family: var(--font-sans);
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
+}
+
+#root {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Custom refined minimal scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 11, 10, 0.25);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1B4332;
+}
+
+/* Subtle Shimmer Animation */
+@keyframes shimmer {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Floating Cube Piece Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-0.6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatReverse 6s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+.animate-float-alt {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  animation-delay: 2.4s;
+}
+
+.animate-float-alt-2 {
+  animation: floatReverse 5.8s ease-in-out infinite;
+  animation-delay: 3.2s;
+}
+
+/* Hide scrollbar for clean horizontal snap sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
